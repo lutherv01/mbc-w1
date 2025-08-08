@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import Redis from 'ioredis';
 
-// Gunakan variabel lingkungan untuk konfigurasi yang lebih fleksibel
 const redisHost = process.env.REDIS_HOST || 'localhost';
 const redisPassword = process.env.REDIS_PASSWORD;
 
@@ -22,7 +21,6 @@ try {
 
 } catch (error) {
   console.error('Failed to initialize Redis client:', error);
-  // Tangani kesalahan inisialisasi jika diperlukan
 }
 
 export async function POST(request: NextRequest) {
@@ -37,7 +35,6 @@ export async function POST(request: NextRequest) {
       );
     }
     
-    // Periksa koneksi Redis sebelum mencoba menyimpannya
     if (!redis) {
       console.error('Redis client not available.');
       return NextResponse.json(
